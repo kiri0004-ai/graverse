@@ -1,0 +1,11 @@
+body {
+  overflow-wrap: break-word;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background-size: 100% 100%;
+  background-image: url(./assets/levels/level.png);
+  background-attachment: fixed;
+  background-repeat: repeat;
+}
