@@ -5,6 +5,7 @@ import Player from './Player.js';
 import Level from './Level.js';
 import Vector2 from './Vector2.js';
 import CanvasItem from './CanvasItem.js';
+import CelestialBody from './CelestialBody.js';
 import Laser from './Laser.js';
 
 export default class Graverse extends GameLoop {
@@ -22,7 +23,7 @@ export default class Graverse extends GameLoop {
 
   private sectionSize: number;
 
-  private celestialBodies: { name: string, gravityForce: number }[];
+  private celestialBodies: CelestialBody[];
 
   private portalImage: HTMLImageElement;
 
@@ -151,7 +152,7 @@ export default class Graverse extends GameLoop {
        * is because technically retrieving the value using an index *could*
        * return undefined in some cases so it requires it. Dont change!!!
        */
-      const sectionObject: { name: string, gravityForce: number } | undefined =
+      const sectionObject: CelestialBody | undefined =
         this.celestialBodies[sectionIndex];
 
       /**
@@ -284,10 +285,7 @@ export default class Graverse extends GameLoop {
         );
       }
 
-      const celestialBodies: {
-        name: string,
-        gravityForce: number
-      }[] = this.level.getCelestialBodies();
+      const celestialBodies: CelestialBody[] = this.level.getCelestialBodies();
 
       for (let i: number = 0; i < 11; i++) {
         CanvasRenderer.writeText(

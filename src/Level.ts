@@ -1,5 +1,6 @@
 import CanvasItem from './CanvasItem.js';
 import CanvasRenderer from './CanvasRenderer.js';
+import CelestialBody from './CelestialBody.js';
 import Vector2 from './Vector2.js';
 import Pad from './Pad.js';
 import SpikePad from './SpikePad.js';
@@ -9,8 +10,8 @@ import Thief from './Thief.js';
 export default class Level extends CanvasItem {
   private canvasItems: CanvasItem[] = [];
 
-  //Attribute celestialBodies is defined as an object inside an array.
-  public celestialBodies: {name: string, gravityForce: number}[];
+  //The celestial bodies in the order in which they appear in the level.
+  public celestialBodies: CelestialBody[];
 
   /**
    * constructor
@@ -50,20 +51,10 @@ export default class Level extends CanvasItem {
       new Pad(new Vector2(1460 / 1536 * window.screen.width, 460 / 864 * window.screen.height))
     ];
 
-    this.celestialBodies = [
-      {name: 'Zon', gravityForce: 28.02},
-      {name: 'Mercurius', gravityForce: 0.377},
-      {name: 'Venus', gravityForce: 0.905},
-      {name: 'Aarde', gravityForce: 1},
-      {name: 'Maan', gravityForce: 0.165},
-      {name: 'Mars', gravityForce: 0.379},
-      {name: 'Jupiter', gravityForce: 2.528},
-      {name: 'Saturnus', gravityForce: 1.065},
-      {name: 'Uranus', gravityForce: 0.886},
-      {name: 'Neptunus', gravityForce: 1.137},
-      {name: 'Pluto', gravityForce: 0.063}
-    ];
-  } //Sets the value to the one passed from the constructor's parameter, which gets from other class
+    this.celestialBodies = CelestialBody.ALL;
+  }
+  
+  //Sets the value to the one passed from the constructor's parameter, which gets from other class
 
   /**
    * Getter for getting all items to be drawn on the canvas except the player and the level.
@@ -73,7 +64,7 @@ export default class Level extends CanvasItem {
     return this.canvasItems;
   }
 
-  public getCelestialBodies(): {name: string, gravityForce: number}[] {
+  public getCelestialBodies(): CelestialBody[] {
     return this.celestialBodies;
   }
 }
